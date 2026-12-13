@@ -7,17 +7,19 @@ cask "rom-shortcut-maker" do
   desc "Generate native launchers for your ROMs from installed emulators"
   homepage "https://github.com/martinrusetski/rom-shortcut-maker"
 
+  auto_updates true
   depends_on macos: :tahoe
 
   app "Rom Shortcut Maker.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/Rom Shortcut Maker.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Rom Shortcut Maker.app"]
   end
 
   zap trash: [
     "~/Library/Application Support/RomShortcutMaker",
     "~/Library/Caches/com.romshortcutmaker.app",
+    "~/Library/HTTPStorages/com.romshortcutmaker.app",
     "~/Library/Preferences/com.romshortcutmaker.app.plist",
   ]
 end
