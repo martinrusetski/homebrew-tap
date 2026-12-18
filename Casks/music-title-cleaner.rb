@@ -1,6 +1,6 @@
 cask "music-title-cleaner" do
-  version "0.5.0"
-  sha256 "2d2ed851a9c5af9634ecf65e391b2bda839c49d0a7f2de3cf8f68479f3eb1e8c"
+  version "0.5.1"
+  sha256 "c8a4853e902d63ff1b8d0708d1038fe023f8b49d1cc55304dc9b299b2a62fffd"
 
   url "https://github.com/martinrusetski/music-title-cleaner/releases/download/v#{version}/MusicTitleCleaner-v#{version}.dmg"
   name "Music Title Cleaner"
